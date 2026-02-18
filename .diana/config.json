@@ -1,0 +1,10 @@
+{
+    "version": "1.0",
+    "createdAt": "2026-02-13T18:08:23.8123849Z",
+    "architecture": "diana-clean",
+    "settings": {
+        "autoGenerateOnSave": false,
+        "includeDecorators": true,
+        "generateTests": false
+    }
+}

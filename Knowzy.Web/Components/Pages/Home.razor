@@ -1,0 +1,65 @@
+@page "/"
+
+<PageTitle>Knowzy</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Medium" Class="d-flex flex-column justify-center align-center" Style="min-height: calc(100vh - 120px);">
+    <MudText Typo="Typo.h2" Align="Align.Center" Class="mb-2">
+        Welcome to <span style="color: var(--mud-palette-primary);">Knowzy</span>
+    </MudText>
+    <MudText Typo="Typo.h6" Align="Align.Center" Color="Color.Secondary" Class="mb-6">
+        Built with Xipe Boilerplate
+    </MudText>
+
+    <MudStack Row="true" Spacing="3" Justify="Justify.Center">
+        <AuthorizeView>
+            <Authorized>
+                <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Large" Href="/dashboard"
+                           StartIcon="@Icons.Material.Filled.Dashboard">
+                    Go to Dashboard
+                </MudButton>
+            </Authorized>
+            <NotAuthorized>
+                <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Large" Href="/register"
+                           StartIcon="@Icons.Material.Filled.PersonAdd">
+                    Get Started
+                </MudButton>
+                <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Large" Href="/login"
+                           StartIcon="@Icons.Material.Filled.Login">
+                    Login
+                </MudButton>
+            </NotAuthorized>
+        </AuthorizeView>
+    </MudStack>
+
+    <MudDivider Class="my-8" Style="width: 100%;" />
+
+    <MudGrid Justify="Justify.Center" Spacing="4">
+        <MudItem xs="12" sm="4">
+            <MudPaper Class="pa-4 text-center" Elevation="0">
+                <MudIcon Icon="@Icons.Material.Filled.Security" Size="Size.Large" Color="Color.Primary" />
+                <MudText Typo="Typo.h6" Class="mt-2">JWT Auth</MudText>
+                <MudText Typo="Typo.body2" Color="Color.Secondary">
+                    Secure authentication out of the box
+                </MudText>
+            </MudPaper>
+        </MudItem>
+        <MudItem xs="12" sm="4">
+            <MudPaper Class="pa-4 text-center" Elevation="0">
+                <MudIcon Icon="@Icons.Material.Filled.AccountTree" Size="Size.Large" Color="Color.Primary" />
+                <MudText Typo="Typo.h6" Class="mt-2">Multi-tenant</MudText>
+                <MudText Typo="Typo.body2" Color="Color.Secondary">
+                    Built for SaaS applications
+                </MudText>
+            </MudPaper>
+        </MudItem>
+        <MudItem xs="12" sm="4">
+            <MudPaper Class="pa-4 text-center" Elevation="0">
+                <MudIcon Icon="@Icons.Material.Filled.Extension" Size="Size.Large" Color="Color.Primary" />
+                <MudText Typo="Typo.h6" Class="mt-2">XipeLib Ready</MudText>
+                <MudText Typo="Typo.body2" Color="Color.Secondary">
+                    Install features with one click
+                </MudText>
+            </MudPaper>
+        </MudItem>
+    </MudGrid>
+</MudContainer>

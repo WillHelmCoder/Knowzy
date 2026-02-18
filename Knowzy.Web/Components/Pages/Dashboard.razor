@@ -1,0 +1,84 @@
+@page "/dashboard"
+@attribute [Authorize]
+@inject ApiService Api
+
+<PageTitle>Dashboard - Knowzy</PageTitle>
+
+<MudText Typo="Typo.h4" Class="mb-4">Dashboard</MudText>
+
+<MudGrid>
+    <MudItem xs="12" sm="6" md="4">
+        <MudCard>
+            <MudCardContent>
+                <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="3">
+                    <MudAvatar Color="Color.Primary" Size="Size.Large">
+                        <MudIcon Icon="@Icons.Material.Filled.Person" />
+                    </MudAvatar>
+                    <div>
+                        <MudText Typo="Typo.h6">Welcome!</MudText>
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">@_userEmail</MudText>
+                    </div>
+                </MudStack>
+            </MudCardContent>
+            <MudCardActions>
+                <MudButton Variant="Variant.Text" Color="Color.Primary" Href="/profile">
+                    View Profile
+                </MudButton>
+            </MudCardActions>
+        </MudCard>
+    </MudItem>
+
+    <MudItem xs="12" sm="6" md="4">
+        <MudCard>
+            <MudCardContent>
+                <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="3">
+                    <MudAvatar Color="Color.Secondary" Size="Size.Large">
+                        <MudIcon Icon="@Icons.Material.Filled.Today" />
+                    </MudAvatar>
+                    <div>
+                        <MudText Typo="Typo.h6">Today</MudText>
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">@DateTime.Now.ToString("dddd, MMMM d")</MudText>
+                    </div>
+                </MudStack>
+            </MudCardContent>
+        </MudCard>
+    </MudItem>
+
+    <MudItem xs="12" sm="6" md="4">
+        <MudCard>
+            <MudCardContent>
+                <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="3">
+                    <MudAvatar Color="Color.Tertiary" Size="Size.Large">
+                        <MudIcon Icon="@Icons.Material.Filled.Rocket" />
+                    </MudAvatar>
+                    <div>
+                        <MudText Typo="Typo.h6">Getting Started</MudText>
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">Start building your app!</MudText>
+                    </div>
+                </MudStack>
+            </MudCardContent>
+        </MudCard>
+    </MudItem>
+</MudGrid>
+
+<MudPaper Class="pa-4 mt-4" Elevation="0" Style="background: transparent;">
+    <MudText Typo="Typo.h6" Class="mb-3">Quick Links</MudText>
+    <MudStack Row="true" Spacing="2" Wrap="Wrap.Wrap">
+        <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.Person" Href="/profile">
+            My Profile
+        </MudButton>
+        <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.Settings" Href="/settings">
+            Settings
+        </MudButton>
+    </MudStack>
+</MudPaper>
+
+@code {
+    private string? _userEmail;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var user = await Api.GetCurrentUserAsync();
+        _userEmail = user?.Email ?? "User";
+    }
+}

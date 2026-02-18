@@ -1,0 +1,44 @@
+@page "/admin"
+@using MudBlazor
+@attribute [Authorize(Roles = "SuperAdmin")]
+@inject NavigationManager Nav
+
+<PageTitle>Admin Dashboard</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Large" Class="py-4">
+    <MudText Typo="Typo.h4" Class="mb-4">Admin Dashboard</MudText>
+
+    <MudText Typo="Typo.h6" Class="mt-4 mb-3">Administration</MudText>
+    <MudGrid>
+        <MudItem xs="12" sm="6" md="4">
+            <MudCard Class="cursor-pointer" @onclick='() => Nav.NavigateTo("/admin/users")'>
+                <MudCardContent>
+                    <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="3">
+                        <MudAvatar Color="Color.Primary" Size="Size.Large">
+                            <MudIcon Icon="@Icons.Material.Filled.People" />
+                        </MudAvatar>
+                        <div>
+                            <MudText Typo="Typo.subtitle1">Users</MudText>
+                            <MudText Typo="Typo.body2" Color="Color.Secondary">Manage users and roles</MudText>
+                        </div>
+                    </MudStack>
+                </MudCardContent>
+            </MudCard>
+        </MudItem>
+        <!-- XipeLib:AdminCards -->
+    </MudGrid>
+</MudContainer>
+
+<style>
+    .cursor-pointer {
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .cursor-pointer:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+</style>
+
+@code {
+}

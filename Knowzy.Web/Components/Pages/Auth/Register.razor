@@ -1,0 +1,94 @@
+@page "/register"
+@page "/auth/register"
+@inject ApiService Api
+@inject AuthStateProvider AuthState
+@inject NavigationManager Nav
+@inject ISnackbar Snackbar
+
+<PageTitle>Register - Knowzy</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.ExtraSmall" Class="d-flex justify-center align-center" Style="min-height: calc(100vh - 120px);">
+    <MudCard Elevation="4" Class="pa-4" Style="width: 100%;">
+        <MudCardContent>
+            <MudText Typo="Typo.h4" Align="Align.Center" Class="mb-4">Create Account</MudText>
+
+            <EditForm Model="model" OnValidSubmit="HandleRegister">
+                <DataAnnotationsValidator />
+
+                <MudTextField T="string" @bind-Value="model.Email" Label="Email" Variant="Variant.Outlined"
+                              InputType="InputType.Email" Required="true" Class="mb-3" />
+
+                <MudTextField T="string" @bind-Value="model.Password" Label="Password" Variant="Variant.Outlined"
+                              InputType="InputType.Password" Required="true" Class="mb-3"
+                              HelperText="At least 6 characters" />
+
+                <MudTextField T="string" @bind-Value="model.ConfirmPassword" Label="Confirm Password" Variant="Variant.Outlined"
+                              InputType="InputType.Password" Required="true" Class="mb-4" />
+
+                <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary"
+                           FullWidth="true" Disabled="isLoading">
+                    @if (isLoading)
+                    {
+                        <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="mr-2" />
+                    }
+                    Register
+                </MudButton>
+            </EditForm>
+
+            <MudStack Row="true" Justify="Justify.Center" Class="mt-4">
+                <MudLink Href="/login" Typo="Typo.body2">Already have an account? Login</MudLink>
+            </MudStack>
+        </MudCardContent>
+    </MudCard>
+</MudContainer>
+
+@code {
+    private RegisterModel model = new();
+    private bool isLoading = false;
+
+    private async Task HandleRegister()
+    {
+        if (model.Password != model.ConfirmPassword)
+        {
+            Snackbar.Add("Passwords do not match", Severity.Warning);
+            return;
+        }
+
+        if (model.Password.Length < 6)
+        {
+            Snackbar.Add("Password must be at least 6 characters", Severity.Warning);
+            return;
+        }
+
+        isLoading = true;
+
+        try
+        {
+            var result = await Api.RegisterAsync(model.Email, model.Password);
+
+            if (result.Success && result.Token != null && result.RefreshToken != null)
+            {
+                await AuthState.LoginAsync(result.Token, result.RefreshToken);
+                Snackbar.Add("Account created successfully!", Severity.Success);
+                Nav.NavigateTo("/dashboard");
+            }
+            else
+            {
+                Snackbar.Add(result.Message ?? "Registration failed", Severity.Error);
+            }
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+        }
+
+        isLoading = false;
+    }
+
+    private class RegisterModel
+    {
+        public string Email { get; set; } = "";
+        public string Password { get; set; } = "";
+        public string ConfirmPassword { get; set; } = "";
+    }
+}
